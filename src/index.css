@@ -38,7 +38,7 @@ main {
 
 .instructions {
     font-family: 'Inter', sans-serif;
-    font-weight: 400;
+    font-weight: 400; 
     margin-top: 0;
     text-align: center;
 }
@@ -68,7 +68,9 @@ button{
 
 button.roll-dice {
     height: 50px;
-    width: 100px;
+    white-space: nowrap;
+    padding: 6px 21px;
+    width: auto;
     border-radius: 6px;
     background-color: #5035FF;
     color: white;
