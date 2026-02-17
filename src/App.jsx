@@ -6,6 +6,7 @@ import Confetti from "react-confetti";
 export default function App() {
   const [generatedDieNums, setGeneratedDieNums] =
     React.useState(generateAllNewDice());
+  const newGameFocus = React.useRef(null);
 
   let gameWon = false;
 
@@ -15,6 +16,12 @@ export default function App() {
   ) {
     gameWon = true;
   }
+
+  React.useEffect(() => {
+    if (gameWon) {
+      newGameFocus.current.focus();
+    }
+  }, [gameWon]);
 
   function hold(id) {
     setGeneratedDieNums((prevDieNums) =>
@@ -61,13 +68,18 @@ export default function App() {
   return (
     <main>
       {gameWon && <Confetti />}
+      <div aria-live="polite" className="sr-only">
+        {gameWon && (
+          <p>Congratulations! You won! Press "New Game" to start again.</p>
+        )}
+      </div>
       <h1 className="title">Tenzies</h1>
       <p className="instructions">
         Roll until all dice are the same. Click each die to freeze it at its
         current value between rolls.
       </p>
       <div className="container">{diceElements}</div>
-      <button className="roll-dice" onClick={rollDice}>
+      <button ref={newGameFocus} className="roll-dice" onClick={rollDice}>
         {gameWon ? "New Game" : "Roll"}
       </button>
     </main>
